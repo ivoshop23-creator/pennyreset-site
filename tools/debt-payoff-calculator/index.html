@@ -3,41 +3,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="1afca95e3ce0cfa413ec79b89af1428b"/>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Credit Card Debt Payoff Calculator: How Long to Pay It Off?</title>
-<meta name="description" content="Free debt payoff calculator. Enter your balance, APR and monthly payment to see how many months it takes and how much interest you pay.">
-<meta property="og:title" content="Credit Card Debt Payoff Calculator: How Long to Pay It Off?"><meta property="og:description" content="Free debt payoff calculator. Enter your balance, APR and monthly payment to see how many months it takes and how much interest you pay."><meta property="og:type" content="article">
-<meta property="og:image" content="https://pennyreset.pro/assets/full/p-debt.jpg"><link rel="canonical" href="https://pennyreset.pro/tools/debt-payoff-calculator/">
+<title>Credit Card Payoff Calculator: Find Your Debt-Free Date</title>
+<meta name="description" content="Free credit card payoff calculator. Enter your balance, APR and payment to see your debt-free date, total interest, and how much an extra $50 saves. Minimum payment vs your plan.">
+<meta property="og:title" content="Credit Card Payoff Calculator: Find Your Debt-Free Date">
+<meta property="og:description" content="See your debt-free date and how much interest an extra payment saves.">
+<meta property="og:type" content="article"><meta property="og:image" content="https://pennyreset.pro/assets/full/p-debt.jpg">
+<link rel="canonical" href="https://pennyreset.pro/tools/debt-payoff-calculator/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/page.css">
-</head><body><div class="wrap"><div class="top"><a href="/">Penny Reset</a></div>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero>*{animation:in 600ms cubic-bezier(.23,1,.32,1) both}.hero>*:nth-child(2){animation-delay:60ms}.hero>*:nth-child(3){animation-delay:120ms}.app{animation:in 700ms 180ms cubic-bezier(.23,1,.32,1) both}
+:root{--bg:#FBF6EE;--card:#fff;--ink:#2F2A26;--muted:#7A6F65;--line:#EAE1D5;--terra:#C9785A;--terraD:#B0603F;--sage:#6F8A6A;--sageL:#E4ECE1;--blush:#F6E3D9;--red:#C2553A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.pill{font-size:12px;font-weight:600;background:var(--sageL);color:var(--sage);padding:6px 11px;border-radius:99px}
+/* hero hook */
+.hero{padding:18px 0 8px;text-align:center}
+.hook{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--red);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,85,58,.5)}70%{box-shadow:0 0 0 9px rgba(194,85,58,0)}100%{box-shadow:0 0 0 0 rgba(194,85,58,0)}}
+.hero h1{font-size:clamp(32px,6.2vw,58px);font-weight:700;margin:16px auto 10px;max-width:820px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--terra);position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.18em;background:var(--blush);z-index:-1;transform-origin:left;animation:mark .9s .5s both cubic-bezier(.2,.8,.2,1)}
+@keyframes mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto}
+/* app */
+.app{display:grid;grid-template-columns:380px 1fr;gap:18px;margin:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(59,53,48,.06)}
+.f{margin-bottom:20px}
+.f .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.f label{font-weight:600;font-size:14px}
+.f .val{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700}
+.f .val input{width:86px;border:0;background:transparent;font:inherit;text-align:right;color:var(--ink);outline:none}
+.f .val span{color:var(--muted);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--terra) var(--p,50%),var(--line) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--terra);box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:grab;transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--terra)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer;color:var(--ink);transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.chip:active{transform:scale(.96)}
+.chip.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+/* results */
+.res{display:flex;flex-direction:column;gap:18px}
+.big{background:linear-gradient(135deg,#3B3530,#57493F);color:#fff;border:0;position:relative;overflow:hidden}
+.big:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,120,90,.55),transparent 70%);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,30px)}}
+.big .lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:600}
+.big .date{font-family:Fraunces,serif;font-size:clamp(34px,5.5vw,52px);font-weight:700;margin:6px 0 2px}
+.big .sub{opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;position:relative}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:24px}
+.stat small{opacity:.75;font-size:12px}
+.save{display:flex;gap:14px;align-items:center;background:var(--sageL);border:0}
+.save .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.save b{font-family:Fraunces,serif;font-size:22px;color:var(--sage)}
+.warn{background:#FCEDE7;border:0;color:var(--red);font-weight:600}
+.chart h3{font-size:19px;margin-bottom:6px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg{width:100%;height:auto;display:block}
+.ln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:dr 1.1s cubic-bezier(.77,0,.175,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp div{border-radius:16px;padding:16px;background:var(--bg)}
+.cmp .bad{background:#FCEDE7}.cmp .good{background:var(--sageL)}
+.cmp b{display:block;font-family:Fraunces,serif;font-size:26px}
+.cmp small{color:var(--muted);font-size:13px}
+/* sections */
+section{padding:30px 0}
+h2{font-size:clamp(26px,4vw,36px);text-align:center;margin-bottom:18px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tips .card h3{font-size:19px;margin:10px 0 6px}.tips .n{width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tips p{margin:0;color:var(--muted);font-size:15px}
+.up{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center;background:var(--blush);border:0}
+.up img{width:100%;border-radius:14px}
+.up h2{text-align:left;margin-bottom:10px}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:99px;font-size:17px;box-shadow:0 8px 20px rgba(201,120,90,.35);transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
+.btn:active{transform:scale(.97)}@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--terraD);transform:translateY(-2px)}.chip:hover{border-color:var(--sage)}}
+.ck{list-style:none;padding:0;margin:12px 0 18px}.ck li{padding-left:26px;position:relative;margin:6px 0}.ck li:before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:800}
+.note{font-size:13px;color:var(--muted);text-align:center;max-width:640px;margin:0 auto}
+footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}footer a{color:var(--muted)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 600ms cubic-bezier(.23,1,.32,1),transform 600ms cubic-bezier(.23,1,.32,1)}.rv.in{opacity:1;transform:none}
+.pop{animation:pop .35s ease}@keyframes pop{40%{transform:scale(1.06)}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.up{grid-template-columns:1fr}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.cmp{grid-template-columns:1fr}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><a class="logo" href="/">Penny Reset</a><span class="pill">Free · no sign-up</span></div>
 
-<div class="k">Free calculator</div>
-<h1>How long to pay off your credit card?</h1>
-<p class="lead">Enter your balance, interest rate and monthly payment. See the payoff date, the total interest, and how much faster an extra payment gets you there.</p>
-<div class="card">
-<div class="grid2"><div><label for="b">Balance ($)</label><input id="b" type="number" inputmode="decimal" value="5000"></div>
-<div><label for="r">APR (%)</label><input id="r" type="number" inputmode="decimal" value="24"></div>
-<div><label for="p">Monthly payment ($)</label><input id="p" type="number" inputmode="decimal" value="250"></div>
-<div><label for="x">Extra payment ($/month)</label><input id="x" type="number" inputmode="decimal" value="50"></div></div>
-<div id="out" style="margin-top:18px"></div></div>
-<h2>$5,000 at 24% APR: payment vs time</h2>
-<table id="tbl"><tr><th>Monthly payment</th><th>Months</th><th>Total interest</th></tr></table>
-<p class="small">Estimates assume a fixed APR, interest charged monthly, a fixed payment and no new charges. Your card's terms may differ. This is not financial advice.</p>
-<div class="card"><h3>3 ways to pay it off faster</h3>
-<ul class="ck"><li>Pay on payday, before the money gets spent.</li><li>Add even $25–$50 a month. The calculator shows what it saves.</li><li>Stop new charges: freeze the card in your wallet for the payoff period.</li></ul></div>
-<div class="card up"><img src="/assets/hero.jpg" alt="2027 Money Reset Planner pages">
-<h3>Want the whole year planned, not just one card?</h3>
-<p>The 2027 Money Reset Planner gives every paycheck a job: bills, debt, savings and a spending log. Printable and iPad-friendly, with a video walkthrough.</p>
-<a class="btn alt" href="/?utm_source=pinterest&utm_medium=free&utm_campaign=debt_calc">See the planner, $17</a></div>
+<div class="hero">
+  <span class="hook"><span class="dot"></span><span id="hookYrs">Minimum payments on $5,000 at 24% APR: about 20 years</span></span>
+  <h1>When will you be <em>debt-free?</em></h1>
+  <p>Move the sliders. See your exact payoff date, the interest you'll pay, and how much one extra payment a month saves you.</p>
+</div>
+
+<div class="app">
+  <div class="card" id="form">
+    <div class="f"><div class="row"><label for="bR">Card balance</label><div class="val"><span>$</span><input id="bN" inputmode="decimal" value="5000"></div></div>
+      <input type="range" id="bR" min="500" max="30000" step="100" value="5000"></div>
+    <div class="f"><div class="row"><label for="rR">Interest rate (APR)</label><div class="val"><input id="rN" inputmode="decimal" value="24"><span>%</span></div></div>
+      <input type="range" id="rR" min="0" max="36" step="0.5" value="24"></div>
+    <div class="f"><div class="row"><label for="pR">Monthly payment</label><div class="val"><span>$</span><input id="pN" inputmode="decimal" value="200"></div></div>
+      <input type="range" id="pR" min="25" max="2000" step="5" value="200"></div>
+    <div class="f" style="margin-bottom:0"><div class="row"><label for="xR">Extra each month</label><div class="val"><span>$</span><input id="xN" inputmode="decimal" value="50"></div></div>
+      <input type="range" id="xR" min="0" max="500" step="5" value="50">
+      <div class="chips" id="chips"><button class="chip" data-v="0">$0</button><button class="chip" data-v="25">+$25</button><button class="chip on" data-v="50">+$50</button><button class="chip" data-v="100">+$100</button><button class="chip" data-v="200">+$200</button></div>
+    </div>
+  </div>
+
+  <div class="res">
+    <div class="card big" id="big">
+      <div class="lab">Your debt-free date</div>
+      <div class="date" id="date">—</div>
+      <div class="sub" id="dsub">—</div>
+      <div class="stats">
+        <div class="stat"><small>Months</small><b id="sM">0</b></div>
+        <div class="stat"><small>Total interest</small><b id="sI">$0</b></div>
+        <div class="stat"><small>Total paid</small><b id="sT">$0</b></div>
+      </div>
+    </div>
+    <div class="card save" id="save"><div class="ic">↓</div><div><b id="svB">$0 saved</b><div id="svT" style="color:var(--muted);font-size:15px">—</div></div></div>
+    <div class="card chart">
+      <h3>Your balance, month by month</h3>
+      <div class="legend"><span><i style="background:#C2553A"></i>Minimum payments</span><span><i style="background:#C9785A"></i>Your payment</span><span><i style="background:#6F8A6A"></i>With extra</span></div>
+      <svg id="ch" viewBox="0 0 600 260" role="img" aria-label="Balance over time chart"></svg>
+    </div>
+  </div>
+</div>
+
+<section class="rv">
+  <h2>Minimum payment vs your plan</h2>
+  <div class="cmp card">
+    <div class="bad"><small>Paying the minimum only</small><b id="mT">—</b><small id="mI">—</small></div>
+    <div class="good"><small>Your plan + extra</small><b id="gT">—</b><small id="gI">—</small></div>
+  </div>
+  <p class="note" style="margin-top:12px">Minimum payment estimated as interest + 1% of the balance, at least $25, which is how many US card issuers calculate it. Check your statement for your card's exact rule.</p>
+</section>
+
+<section class="rv">
+  <h2>3 moves that pay it off faster</h2>
+  <div class="tips">
+    <div class="card"><div class="n">1</div><h3>Pay on payday</h3><p>Send the payment the day your paycheck lands, before the money quietly gets spent.</p></div>
+    <div class="card"><div class="n">2</div><h3>Add a small extra</h3><p>Even $25–$50 a month cuts months off. Tap the chips above to see your number.</p></div>
+    <div class="card"><div class="n">3</div><h3>Stop new charges</h3><p>Take the card out of your wallet and phone until the balance hits $0.</p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="card up">
+    <img src="/assets/full/p-debt.jpg" alt="Debt payoff tracker page from the 2027 Money Reset Planner" loading="lazy">
+    <div>
+      <h2>Turn this date into a plan you follow</h2>
+      <p>The 2027 Money Reset Planner has a debt payoff tracker and a paycheck plan that tells every dollar where to go, so the extra payment happens every month.</p>
+      <ul class="ck"><li>Debt snowball tracker for every balance</li><li>Budget by paycheck pages for all of 2027</li><li>Printable and iPad-friendly, with a video walkthrough</li></ul>
+      <a class="btn" href="/?utm_source=pinterest&utm_medium=free&utm_campaign=debt_calc">Get the planner, $17</a>
+    </div>
+  </div>
+</section>
+
+<p class="note">Estimates assume a fixed APR, interest charged monthly, a fixed payment and no new charges. Your card's terms may differ. This is not financial advice.</p>
+<footer>© 2026 Penny Reset · <a href="/">Planner</a> · <a href="/free/no-spend-january-tracker/">No Spend tracker</a> · <a href="/free/2027-savings-challenge/">Savings challenge</a> · <a href="/privacy.html">Privacy</a></footer>
+</div>
+
 <script>
-function sim(B,apr,P){let m=0,I=0,r=apr/1200;if(P<=B*r+0.005)return null;while(B>0.005&&m<1200){const i=B*r;I+=i;B=B+i-P;m++;if(B<0)B=0}return{m,I}}
-const f=n=>'$'+Math.round(n).toLocaleString('en-US');const mo=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+' yr ':'')+(r?r+' mo':'')||'0 mo'};
-function run(){const B=+b.value||0,R=+r.value||0,P=+p.value||0,X=+x.value||0;const a=sim(B,R,P),c=sim(B,R,P+X);let h='';
-if(!a){h='<div class="res">This payment only covers the interest.</div><p>At '+R+'% APR the interest is about '+f(B*R/1200)+' a month. Pay more than that or the balance never goes down.</p>'}
-else{const d=new Date();d.setMonth(d.getMonth()+a.m);h='<div class="res">Debt-free in '+mo(a.m)+'</div><p>Around '+d.toLocaleString('en-US',{month:'long',year:'numeric'})+'. Total interest: <b>'+f(a.I)+'</b>.</p>';
-if(c&&X>0)h+='<p>Add '+f(X)+' a month: done in <b>'+mo(c.m)+'</b>, you save <b>'+f(a.I-c.I)+'</b> in interest and '+(a.m-c.m)+' months.</p>'}
-out.innerHTML=h}
-['b','r','p','x'].forEach(i=>document.getElementById(i).addEventListener('input',run));run();
-[150,200,250,300,400,500].forEach(P=>{const s=sim(5000,24,P);tbl.insertAdjacentHTML('beforeend','<tr><td>'+f(P)+'</td><td>'+s.m+'</td><td>'+f(s.I)+'</td></tr>')});
-</script><footer>© 2026 Penny Reset · <a href="/">Planner</a> · <a href="/free/no-spend-january-tracker/">No Spend tracker</a> · <a href="/free/2027-savings-challenge/">Savings challenge</a> · <a href="/tools/debt-payoff-calculator/">Debt calculator</a> · <a href="/privacy.html">Privacy</a></footer></div></body></html>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const dur=m=>{const y=Math.floor(m/12),r=m%12;return [y?y+(y>1?' years':' year'):'',r?r+(r>1?' months':' month'):''].filter(Boolean).join(' ')||'0 months'};
+function sim(B,apr,pay,minMode){const r=apr/1200;let m=0,I=0;const pts=[B];
+  while(B>0.005&&m<720){const i=B*r;let P=minMode?Math.max(25,i+B*0.01):pay;if(!minMode&&P<=i+0.005)return null;I+=i;B=Math.max(0,B+i-P);m++;pts.push(B)}
+  return{m,I,pts,capped:m>=720}}
+function tween(el,to,fmt){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now(),d=280;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmt(to);return}
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+const pairs=[['b','bR','bN'],['r','rR','rN'],['p','pR','pN'],['x','xR','xN']];
+function paint(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')}
+function val(k){return parseFloat($(k+'N').value.replace(/[^0-9.]/g,''))||0}
+let lastDate='';
+function run(){const B=val('b'),R=val('r'),P=val('p'),X=val('x');
+  const a=sim(B,R,P),c=sim(B,R,P+X),mn=sim(B,R,0,true);
+  if(mn){$('hookYrs').textContent='Minimum payments on '+money(B)+' at '+R+'% APR: '+(mn.capped?'60+ years':'about '+Math.round(mn.m/12)+' years');}
+  const big=$('big');
+  if(!a){$('date').textContent='Never';$('dsub').textContent='At '+R+'% APR the interest is about '+money(B*R/1200)+' a month. Your payment has to be bigger than that.';
+    ['sM','sI','sT'].forEach(i=>{$(i).textContent='—';$(i).dataset.v=0});}
+  else{const d=new Date();d.setMonth(d.getMonth()+a.m);const ds=d.toLocaleString('en-US',{month:'long',year:'numeric'});
+    if(ds!==lastDate){$('date').textContent=ds;$('date').classList.remove('pop');void $('date').offsetWidth;$('date').classList.add('pop');lastDate=ds}
+    $('dsub').textContent='That is '+dur(a.m)+' from now at '+money(P)+' a month.';
+    tween($('sM'),a.m,n=>Math.round(n));tween($('sI'),a.I,money);tween($('sT'),B+a.I,money);}
+  if(a&&c&&X>0){tween($('svB'),a.I-c.I,n=>money(n)+' saved');$('svT').textContent='Add '+money(X)+' a month and you are done '+dur(a.m-c.m)+' sooner.';$('save').style.display='flex'}
+  else $('save').style.display='none';
+  if(mn){$('mT').textContent=mn.capped?'60+ years':dur(mn.m);$('mI').textContent=money(mn.I)+' in interest'}
+  const g=c||a;if(g){$('gT').textContent=dur(g.m);$('gI').textContent=money(g.I)+' in interest'}else{$('gT').textContent='—';$('gI').textContent='Raise your payment'}
+  chart([mn,a,c&&X>0?c:null],B)}
+function chart(series,B){const W=600,H=260,L=8,T=12,Bt=24;const plan=series[1]||series[0];const lim=Math.max(12,Math.min(360,Math.ceil((plan?plan.m:360)*1.8/12)*12));const x=m=>L+(W-L*2)*m/lim,y=v=>T+(H-T-Bt)*(1-v/(B||1));
+  const cols=['#C2553A','#C9785A','#6F8A6A'];let s='';
+  for(let i=0;i<=4;i++){const yy=T+(H-T-Bt)*i/4;s+=`<line x1="${L}" x2="${W-L}" y1="${yy}" y2="${yy}" stroke="#EFE7DC"/>`}
+  const yrs=lim/12;for(let k=0;k<=yrs;k+=Math.max(1,Math.ceil(yrs/6))){s+=`<text x="${x(k*12)}" y="${H-6}" font-size="11" fill="#9a8f85" text-anchor="${k==0?'start':'middle'}">${k?k+'y':'now'}</text>`}
+  series.forEach((sr,i)=>{if(!sr)return;const pts=sr.pts.slice(0,lim+1);const d=pts.map((v,m)=>(m?'L':'M')+x(m).toFixed(1)+','+y(v).toFixed(1)).join('');
+    s+=`<path class="ln${first?' draw':''}" d="${d}" stroke="${cols[i]}" ${i==0?'stroke-dasharray="6 6" opacity=".8"':''}/>`});
+  const svg=$('ch');svg.innerHTML=s;first=false;svg.querySelectorAll('path.draw').forEach((p,i)=>{if(p.getAttribute('stroke-dasharray')){p.classList.remove('draw');return}const l=p.getTotalLength();p.style.setProperty('--len',l)})}
+let first=true;let tm;function sched(){clearTimeout(tm);tm=setTimeout(run,60)}
+pairs.forEach(([k,r,n])=>{const R=$(r),N=$(n);paint(R);
+  R.addEventListener('input',()=>{N.value=R.value;paint(R);if(k==='x')syncChips();sched()});
+  N.addEventListener('input',()=>{const v=val(k);if(v>=+R.min&&v<=+R.max){R.value=v;paint(R)}if(k==='x')syncChips();sched()})});
+function syncChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===val('x')))}
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$('xN').value=c.dataset.v;$('xR').value=c.dataset.v;paint($('xR'));syncChips();run()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+run();
+</script>
+</body></html>
