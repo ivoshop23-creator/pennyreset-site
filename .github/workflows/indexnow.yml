@@ -1,0 +1,22 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for published pages and submit changed URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/indexnow.py
