@@ -1,6 +1,6 @@
 // Enter the GA4 web stream ID here. Empty = no external tracking.
 (() => {
-  const id = '';
+  const id = 'G-S2T867TSWY';
   const debug = ['localhost','127.0.0.1'].includes(location.hostname);
   if (!debug && (location.hostname !== 'pennyreset.pro' || !/^G-[A-Z0-9]+$/.test(id))) return;
   const path = location.pathname.replace(/index\.html$/, '');
