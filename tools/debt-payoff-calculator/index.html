@@ -96,14 +96,16 @@ footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}f
 @media(max-width:860px){.app{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.up{grid-template-columns:1fr}}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.cmp{grid-template-columns:1fr}.card{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
-</style></head>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Credit Card Payoff Calculator: Find Your Debt-Free Date","url":"https://pennyreset.pro/tools/debt-payoff-calculator/","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Penny Reset","url":"https://pennyreset.pro/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="/assets/pr-metrics.js"></script>
+</head>
 <body><div class="wrap">
 <div class="top"><a class="logo" href="/">Penny Reset</a><span class="pill">Free · no sign-up</span></div>
 
 <div class="hero">
   <span class="hook"><span class="dot"></span><span id="hookYrs">Minimum payments on $5,000 at 24% APR: about 20 years</span></span>
   <h1>When will you be <em>debt-free?</em></h1>
-  <p>Move the sliders. See your exact payoff date, the interest you'll pay, and how much one extra payment a month saves you.</p>
+  <p>Move the sliders. Estimate your payoff date, the interest you'll pay, and how much one extra payment a month saves you.</p>
 </div>
 
 <div class="app">
@@ -165,12 +167,17 @@ footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}f
       <h2>Turn this date into a plan you follow</h2>
       <p>The 2027 Money Reset Planner has a debt payoff tracker and a paycheck plan that tells every dollar where to go, so the extra payment happens every month.</p>
       <ul class="ck"><li>Debt snowball tracker for every balance</li><li>Budget by paycheck pages for all of 2027</li><li>Printable and iPad-friendly, with a video walkthrough</li></ul>
-      <a class="btn" href="/?utm_source=pinterest&utm_medium=free&utm_campaign=debt_calc">Get the planner, $17</a>
+      <a class="btn" href="/" data-offer>Get the planner, $17</a>
     </div>
   </div>
 </section>
 
 <p class="note">Estimates assume a fixed APR, interest charged monthly, a fixed payment and no new charges. Your card's terms may differ. This is not financial advice.</p>
+<div class="pr-guide" style="max-width:760px;margin:32px auto;padding:22px;background:#fffaf2;color:#283b30;border-radius:16px;font:17px/1.6 system-ui"><h2 style="font: bold 25px/1.25 Georgia;color:inherit;margin:8px 0 12px;text-align:left">How long does it take to pay off $5,000 at 24% APR?</h2>
+<p style="margin:0 0 16px;color:inherit">At $200 per month, the estimate is 36 months and about $2,001 in interest. At $225, it falls to 30 months and about $1,679 in interest. The extra $25 cuts six months and roughly $322 in interest in this example.</p>
+<h2 style="font: bold 25px/1.25 Georgia;color:inherit;margin:8px 0 12px;text-align:left">How does the calculator estimate interest?</h2>
+<p style="margin:0 0 16px;color:inherit">Each month, it adds the opening balance times APR divided by 12, then subtracts the payment. This example assumes a fixed rate, payments at month-end, no new charges and no fees. The last payment can be smaller. Daily interest and statement dates can change actual results.</p>
+<nav aria-label="More from Penny Reset"> <a style="color:#235940;display:inline-block;margin:4px 16px 4px 0;padding:0;text-decoration:underline" href="/free/no-spend-january-tracker/">No Spend January calendar</a> <a style="color:#235940;display:inline-block;margin:4px 16px 4px 0;padding:0;text-decoration:underline" href="/free/2027-savings-challenge/">52-week savings chart</a>  <a style="color:#235940;display:inline-block;margin:4px 16px 4px 0;padding:0;text-decoration:underline" href="/free/winter-savings-challenge/">Winter savings tracker</a> <a style="color:#235940;display:inline-block;margin:4px 16px 4px 0;padding:0;text-decoration:underline" href="/tools/paycheck-budget-calculator/">Paycheck budget calculator</a></nav></div>
 <footer>© 2026 Penny Reset · <a href="/">Planner</a> · <a href="/free/no-spend-january-tracker/">No Spend tracker</a> · <a href="/free/2027-savings-challenge/">Savings challenge</a> · <a href="/privacy.html">Privacy</a></footer>
 </div>
 
@@ -194,7 +201,7 @@ function run(){const B=val('b'),R=val('r'),P=val('p'),X=val('x');
   const big=$('big');
   if(!a){$('date').textContent='Never';$('dsub').textContent='At '+R+'% APR the interest is about '+money(B*R/1200)+' a month. Your payment has to be bigger than that.';
     ['sM','sI','sT'].forEach(i=>{$(i).textContent='—';$(i).dataset.v=0});}
-  else{const d=new Date();d.setMonth(d.getMonth()+a.m);const ds=d.toLocaleString('en-US',{month:'long',year:'numeric'});
+  else{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+a.m);const ds=d.toLocaleString('en-US',{month:'long',year:'numeric'});
     if(ds!==lastDate){$('date').textContent=ds;$('date').classList.remove('pop');void $('date').offsetWidth;$('date').classList.add('pop');lastDate=ds}
     $('dsub').textContent='That is '+dur(a.m)+' from now at '+money(P)+' a month.';
     tween($('sM'),a.m,n=>Math.round(n));tween($('sI'),a.I,money);tween($('sT'),B+a.I,money);}
