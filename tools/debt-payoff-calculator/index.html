@@ -98,6 +98,19 @@ footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}f
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Credit Card Payoff Calculator: Find Your Debt-Free Date","url":"https://pennyreset.pro/tools/debt-payoff-calculator/","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Penny Reset","url":"https://pennyreset.pro/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script defer src="/assets/pr-metrics.js"></script>
+<style>
+.pr-next{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:18px;padding:22px;margin:18px 0;background:linear-gradient(118deg,#edf2e8,#f4e6d6);border:1px solid #dce0d1;border-radius:18px;color:#233e32;text-align:left}
+.pr-next .pr-label{font:700 11px/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#53674d}
+.pr-next h2{font:600 clamp(22px,3vw,28px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:6px 0;text-align:left;color:inherit}
+.pr-next p{font:16px/1.45 system-ui;color:#36483d;margin:8px 0 15px}
+.pr-next img{width:100%;max-width:138px;justify-self:center;height:auto;aspect-ratio:612/792;object-fit:cover;object-position:top;background:white;transform:rotate(4deg);border-radius:4px;box-shadow:0 8px 18px #42342126}
+.pr-next a{display:inline-block;text-decoration:none;font:600 15px/1.35 system-ui;color:white;background:#28543e;border-radius:28px;padding:13px 18px}
+.pr-next a:hover,.pr-next a:focus-visible{background:#143923}
+.pr-next a:focus-visible{outline:3px solid #a44626;outline-offset:3px}
+.res .pr-next{margin:0}
+@media(max-width:560px){.pr-next{padding:16px;gap:12px;grid-template-columns:minmax(0,1fr) 66px}.pr-next>div{display:contents}.pr-next .pr-label{grid-column:1}.pr-next h2{grid-column:1;margin:0}.pr-next img{grid-column:2;grid-row:1/3}.pr-next p,.pr-next a{grid-column:1/-1;margin:0}.pr-next a{text-align:center}}
+@media print{.pr-next,.pr-short{display:none!important}}
+</style>
 </head>
 <body><div class="wrap">
 <div class="top"><a class="logo" href="/">Penny Reset</a><span class="pill">Free · no sign-up</span></div>
@@ -134,6 +147,7 @@ footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}f
       </div>
     </div>
     <div class="card save" id="save"><div class="ic">↓</div><div><b id="svB">$0 saved</b><div id="svT" style="color:var(--muted);font-size:15px">—</div></div></div>
+    <div class="pr-next"><div><div class="pr-label">2027 Money Reset Kit</div><h2>Make room for an extra payment</h2><p>Use the paycheck planner to decide when to pay extra. Record each payment on the debt snowball tracker.</p><a data-offer href="/#pricing">See what’s included · $17 →</a></div><img src="/assets/full/p-debt.jpg" alt="Debt snowball tracker page" decoding="async"></div>
     <div class="card chart">
       <h3>Your balance, month by month</h3>
       <div class="legend"><span><i style="background:#C2553A"></i>Minimum payments</span><span><i style="background:#C9785A"></i>Your payment</span><span><i style="background:#6F8A6A"></i>With extra</span></div>
@@ -160,17 +174,7 @@ footer{padding:30px 0 40px;font-size:14px;color:var(--muted);text-align:center}f
   </div>
 </section>
 
-<section class="rv">
-  <div class="card up">
-    <img src="/assets/full/p-debt.jpg" alt="Debt payoff tracker page from the 2027 Money Reset Planner" loading="lazy">
-    <div>
-      <h2>Turn this date into a plan you follow</h2>
-      <p>The 2027 Money Reset Planner has a debt payoff tracker and a paycheck plan that tells every dollar where to go, so the extra payment happens every month.</p>
-      <ul class="ck"><li>Debt snowball tracker for every balance</li><li>Budget by paycheck pages for all of 2027</li><li>Printable and iPad-friendly, with a video walkthrough</li></ul>
-      <a class="btn" href="/" data-offer>Get the planner, $17</a>
-    </div>
-  </div>
-</section>
+
 
 <p class="note">Estimates assume a fixed APR, interest charged monthly, a fixed payment and no new charges. Your card's terms may differ. This is not financial advice.</p>
 <div class="pr-guide" style="max-width:760px;margin:32px auto;padding:22px;background:#fffaf2;color:#283b30;border-radius:16px;font:17px/1.6 system-ui"><h2 style="font: bold 25px/1.25 Georgia;color:inherit;margin:8px 0 12px;text-align:left">How long does it take to pay off $5,000 at 24% APR?</h2>
@@ -199,12 +203,12 @@ function run(){const B=val('b'),R=val('r'),P=val('p'),X=val('x');
   const a=sim(B,R,P),c=sim(B,R,P+X),mn=sim(B,R,0,true);
   if(mn){$('hookYrs').textContent='Minimum payments on '+money(B)+' at '+R+'% APR: '+(mn.capped?'60+ years':'about '+Math.round(mn.m/12)+' years');}
   const big=$('big');
-  if(!a){$('date').textContent='Never';$('dsub').textContent='At '+R+'% APR the interest is about '+money(B*R/1200)+' a month. Your payment has to be bigger than that.';
+  if(!c){lastDate='';$('date').textContent='Never';$('dsub').textContent='At '+R+'% APR the interest is about '+money(B*R/1200)+' a month. Your payment has to be bigger than that.';
     ['sM','sI','sT'].forEach(i=>{$(i).textContent='—';$(i).dataset.v=0});}
-  else{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+a.m);const ds=d.toLocaleString('en-US',{month:'long',year:'numeric'});
+  else{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+c.m);const ds=d.toLocaleString('en-US',{month:'long',year:'numeric'});
     if(ds!==lastDate){$('date').textContent=ds;$('date').classList.remove('pop');void $('date').offsetWidth;$('date').classList.add('pop');lastDate=ds}
-    $('dsub').textContent='That is '+dur(a.m)+' from now at '+money(P)+' a month.';
-    tween($('sM'),a.m,n=>Math.round(n));tween($('sI'),a.I,money);tween($('sT'),B+a.I,money);}
+    $('dsub').textContent='That is '+dur(c.m)+' from now at '+money(P+X)+' a month'+(X?' including extra.':'.');
+    tween($('sM'),c.m,n=>Math.round(n));tween($('sI'),c.I,money);tween($('sT'),B+c.I,money);}
   if(a&&c&&X>0){tween($('svB'),a.I-c.I,n=>money(n)+' saved');$('svT').textContent='Add '+money(X)+' a month and you are done '+dur(a.m-c.m)+' sooner.';$('save').style.display='flex'}
   else $('save').style.display='none';
   if(mn){$('mT').textContent=mn.capped?'60+ years':dur(mn.m);$('mI').textContent=money(mn.I)+' in interest'}
@@ -228,3 +232,4 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 run();
 </script>
 </body></html>
+
